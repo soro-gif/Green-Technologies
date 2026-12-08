@@ -16,6 +16,7 @@ import { ServiceCard } from '../components/ui/ServiceCard';
 import { StratumEdge } from '../components/ui/StratumEdge';
 import { POLES } from '../data/poles';
 import { getImageUrl, handleImageError, imageFitClass } from '../utils/image';
+import { excerpt } from '../utils/text';
 
 /*
   Coupe de forage : le tuyau part du bas du hero, puis suit le défilement.
@@ -330,8 +331,8 @@ export function HomePage() {
                       </Link>
                     </h3>
 
-                    <p className="text-slate-300 line-clamp-3 leading-relaxed max-w-prose">
-                      {project.description}
+                    <p className="text-slate-300 line-clamp-4 leading-relaxed max-w-prose text-justify hyphens-auto">
+                      {excerpt(project.description, 180)}
                     </p>
                   </div>
                 </article>
@@ -426,8 +427,8 @@ export function HomePage() {
                       </Link>
                     </h3>
 
-                    <p className="text-slate-600 leading-relaxed line-clamp-2">
-                      {art.excerpt || art.content}
+                    <p className="text-slate-600 leading-relaxed line-clamp-3 text-justify hyphens-auto">
+                      {excerpt(art.excerpt || art.content, 75)}
                     </p>
                   </div>
                 </article>

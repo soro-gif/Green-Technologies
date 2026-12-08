@@ -13,6 +13,7 @@ import { Pagination } from '../components/ui/Pagination';
 import { Spinner } from '../components/ui/Spinner';
 import { EmptyState } from '../components/ui/EmptyState';
 import { getImageUrl, handleImageError, imageFitClass } from '../utils/image';
+import { excerpt } from '../utils/text';
 
 export function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -176,7 +177,7 @@ export function ProjectsPage() {
                           {proj.title}
                         </h2>
 
-                        <p className="text-slate-600 leading-relaxed line-clamp-3">{proj.description}</p>
+                        <p className="text-slate-600 leading-relaxed line-clamp-4 text-justify hyphens-auto">{excerpt(proj.description, 110)}</p>
 
                         {proj.status_label && (
                           <Badge variant="green" className="mt-3">

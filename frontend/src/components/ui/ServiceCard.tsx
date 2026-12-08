@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { Service } from '../../types/models';
 import { getImageUrl, handleImageError, imageFitClass } from '../../utils/image';
+import { excerpt } from '../../utils/text';
 import { Card } from './Card';
 
 interface ServiceCardProps {
@@ -30,8 +31,8 @@ export function ServiceCard({ service, categoryName }: ServiceCardProps) {
         <div className="p-6">
           {categoryName && <p className="text-sm text-slate-600 mb-1">{categoryName}</p>}
           <h3 className="text-xl font-bold text-slate-900 font-display mb-2.5">{service.title}</h3>
-          <p className="text-slate-600 leading-relaxed line-clamp-3">
-            {service.summary || service.description}
+          <p className="text-slate-600 leading-relaxed line-clamp-4 text-justify hyphens-auto">
+            {excerpt(service.summary || service.description, 110)}
           </p>
 
           {service.features && service.features.length > 0 && (

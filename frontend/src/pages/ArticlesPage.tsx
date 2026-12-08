@@ -12,6 +12,7 @@ import { Pagination } from '../components/ui/Pagination';
 import { Spinner } from '../components/ui/Spinner';
 import { EmptyState } from '../components/ui/EmptyState';
 import { getImageUrl, handleImageError, imageFitClass } from '../utils/image';
+import { excerpt } from '../utils/text';
 
 export function ArticlesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -161,8 +162,8 @@ export function ArticlesPage() {
                           {art.title}
                         </h2>
 
-                        <p className="text-slate-600 leading-relaxed line-clamp-3">
-                          {art.excerpt || art.content}
+                        <p className="text-slate-600 leading-relaxed line-clamp-4 text-justify hyphens-auto">
+                          {excerpt(art.excerpt || art.content, 110)}
                         </p>
 
                         {art.author && (
