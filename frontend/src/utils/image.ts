@@ -70,7 +70,27 @@ const FRONTEND_STATIC_ASSETS = [
   '/logo.png',
   '/favicon.svg',
   '/icons.svg',
+  '/traitement-eau.webp',
 ];
+
+/**
+ * Chaque photo de public/ existe aussi en .webp (5 à 15 fois plus léger pour les PNG).
+ * Les originaux restent en place pour les références déjà enregistrées en base et l'og:image.
+ */
+const STATIC_WEBP_VARIANTS = /^\/(fontaine|prefiltre|fe|fp|fta|forage|eclairage|solaire|agriculture|btp)\.(png|jpe?g|webp)$/i;
+
+/** Photos produit sur fond blanc (montrées entières), quel que soit leur format. */
+const PRODUCT_IMAGES = /\/(fontaine|prefiltre|fe|fp|fta)\.(png|webp)($|\?)/i;
+
+function toOptimizedStatic(path: string): string {
+  return STATIC_WEBP_VARIANTS.test(path) ? path.replace(/\.(png|jpe?g)$/i, '.webp') : path;
+}
+
+/** Unsplash sert du WebP/AVIF compressé si on le lui demande. */
+function optimizeUnsplashUrl(url: string): string {
+  if (!url.startsWith('https://images.unsplash.com/') || /[?&]auto=/.test(url)) return url;
+  return `${url}${url.includes('?') ? '&' : '?'}auto=format&q=70`;
+}
 
 /**
  * Computes a deterministic integer hash from a key string or number.
@@ -135,13 +155,13 @@ export function getImageUrl(
     const trimmed = imagePath.trim();
     if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:')) {
       // Upgrade http:// → https:// to avoid mixed-content errors
-      return trimmed.startsWith('data:') ? trimmed : optimizeCloudinaryUrl(enforceHttps(trimmed));
+      return trimmed.startsWith('data:') ? trimmed : optimizeUnsplashUrl(optimizeCloudinaryUrl(enforceHttps(trimmed)));
     }
     const cleanPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
 
     // Frontend public assets
-    if (FRONTEND_STATIC_ASSETS.includes(cleanPath.toLowerCase())) {
-      return cleanPath;
+    if (FRONTEND_STATIC_ASSETS.includes(cleanPath.toLowerCase()) || STATIC_WEBP_VARIANTS.test(cleanPath)) {
+      return toOptimizedStatic(cleanPath);
     }
 
     // Backend uploads path (served by Laravel)
@@ -178,7 +198,8 @@ export function getFallbackImage(
   }
 
   const index = getHashIndex(itemKey || categoryIdentifier, pool.length);
-  return pool[index] || pool[0];
+  const picked = pool[index] || pool[0];
+  return picked.startsWith('/') ? toOptimizedStatic(picked) : optimizeUnsplashUrl(picked);
 }
 
 /**
@@ -186,7 +207,7 @@ export function getFallbackImage(
  * alors que les photos de terrain remplissent leur cadre.
  */
 export function imageFitClass(src: string): string {
-  return /\.png($|\?)/i.test(src) ? 'object-contain bg-white p-3' : 'object-cover';
+  return /\.png($|\?)/i.test(src) || PRODUCT_IMAGES.test(src) ? 'object-contain bg-white p-3' : 'object-cover';
 }
 
 /**

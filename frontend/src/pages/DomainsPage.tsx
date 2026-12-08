@@ -55,7 +55,7 @@ export function DomainsPage() {
             const pole = getPole(category.slug);
             const band = pole?.band ?? 'bg-white text-slate-900';
             const muted = pole?.muted ?? 'text-slate-600';
-            const image = pole?.image ?? getImageUrl(category.image_url, category.slug);
+            const image = getImageUrl(pole?.image ?? category.image_url, category.slug);
             const previous = orderedCategories[index - 1];
             const previousEdge = previous ? getPole(previous.slug)?.edge : undefined;
 

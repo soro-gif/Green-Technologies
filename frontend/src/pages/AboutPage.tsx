@@ -248,7 +248,9 @@ export function AboutPage() {
             <div className="lg:col-span-5">
               <div className="relative rounded-lg overflow-hidden border border-slate-200 h-[320px] sm:h-[380px] bg-slate-100">
                 <img
-                  src="/solaire.jpg"
+                  src="/solaire.webp"
+                  loading="lazy"
+                  decoding="async"
                   alt="Green Technologies ingénierie et solutions durables"
                   className="w-full h-full object-cover"
                 />

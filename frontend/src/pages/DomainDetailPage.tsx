@@ -62,7 +62,7 @@ export function DomainDetailPage() {
   }
 
   const pole = getPole(category.slug);
-  const heroImage = pole?.image ?? getImageUrl(category.image_url, category.slug);
+  const heroImage = getImageUrl(pole?.image ?? category.image_url, category.slug);
   const serviceCount = category.services?.length || 0;
 
   return (
